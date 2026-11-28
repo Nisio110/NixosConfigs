@@ -1,5 +1,5 @@
 {
-  programs.nixvim.plugins.neo-tree = {
+  plugins.neo-tree = {
     enable = true;
     settings = {
       window.width = 30;
@@ -29,7 +29,7 @@
   # The original config relinks a few highlight groups so dotfiles/ignored
   # files don't render dimmed when filtered_items.visible = true. Done via
   # autoCmd because it has to re-run on every :colorscheme change.
-  programs.nixvim.extraConfigLua = ''
+  extraConfigLua = ''
     do
       local function relink()
         vim.api.nvim_set_hl(0, "NeoTreeGitIgnored",   { link = "NeoTreeFileName" })
@@ -41,7 +41,7 @@
     end
   '';
 
-  programs.nixvim.keymaps = [
+  keymaps = [
     {
       mode = "n";
       key = "<C-n>";

@@ -8,12 +8,12 @@ in
   # want a conditional setup() guard ($TMUX must be set), and the cleanest way
   # to express that conditional is a small lua block — easier than fighting
   # nixvim's option API.
-  programs.nixvim.extraPlugins = [
+  extraPlugins = [
     pkgs.vimPlugins.tmux-nvim
     customPlugins.switchboard-nvim
   ];
 
-  programs.nixvim.extraConfigLua = ''
+  extraConfigLua = ''
     -- tmux.nvim: only initialise when nvim is running inside a tmux session.
     if vim.env.TMUX ~= nil then
       require("tmux").setup({
@@ -36,7 +36,7 @@ in
     })
   '';
 
-  programs.nixvim.keymaps = [
+  keymaps = [
     { mode = "n"; key = "<leader>rb"; action = "<cmd>Switchboard split build<cr>"; options.desc = "Build (switchboard)"; }
     { mode = "n"; key = "<leader>rr"; action = "<cmd>Switchboard split run<cr>";   options.desc = "Run (switchboard)"; }
   ];

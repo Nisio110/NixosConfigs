@@ -6,8 +6,8 @@ let
   codelldb = "${pkgs.vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb";
 in
 {
-  programs.nixvim.plugins.dap.enable = true;
-  programs.nixvim.plugins.dap-ui.enable = true;
+  plugins.dap.enable = true;
+  plugins.dap-ui.enable = true;
 
   # The original lua config did a few things:
   #   - registered the codelldb adapter (path used to come from mason)
@@ -18,7 +18,7 @@ in
   #
   # We do all of that in extraConfigLua so the function refs / closures stay
   # legible and don't need to be encoded in __raw blocks scattered through nix.
-  programs.nixvim.extraConfigLua = ''
+  extraConfigLua = ''
     do
       local dap = require("dap")
       local dapui = require("dapui")
@@ -72,7 +72,4 @@ in
     end
   '';
 
-  # lldb-dap (for the conditional adapter above). If you don't want lldb on
-  # your system, remove this and the lldb adapter block will be skipped.
-  home.packages = [ pkgs.lldb ];
 }

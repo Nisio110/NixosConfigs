@@ -1,6 +1,6 @@
 # blink-cmp handles code completion
 {
-  programs.nixvim.plugins.blink-cmp = {
+  plugins.blink-cmp = {
     enable = true;
 
     settings = {

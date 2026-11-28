@@ -3,7 +3,7 @@
   # The blink.cmp side of the integration (the `lazydev` source in
   # `sources.default` plus the `providers.lazydev` provider) lives in
   # completion.nix to avoid a list-merge fight between modules.
-  programs.nixvim.plugins.lazydev = {
+  plugins.lazydev = {
     enable = true;
     settings = {
       library = [

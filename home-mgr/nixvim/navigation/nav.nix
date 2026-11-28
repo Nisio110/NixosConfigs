@@ -4,7 +4,7 @@ let
   customPlugins = import ../_pkgs.nix { inherit pkgs; };
 in
 {
-  programs.nixvim.plugins = {
+  plugins = {
     flash = {
       enable = true;
       settings = { };
@@ -55,9 +55,9 @@ in
   };
 
   # tabman.nvim has no nixvim option — extraPlugin.
-  programs.nixvim.extraPlugins = [ customPlugins.tabman-nvim ];
+  extraPlugins = [ customPlugins.tabman-nvim ];
 
-  programs.nixvim.keymaps = [
+  keymaps = [
     # flash
     { mode = [ "n" "x" "o" ]; key = "s"; action.__raw = ''function() require("flash").jump() end''; options.desc = "Flash"; }
     { mode = [ "n" "x" "o" ]; key = "S"; action.__raw = ''function() require("flash").treesitter() end''; options.desc = "Flash treesitter"; }

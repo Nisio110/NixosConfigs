@@ -52,7 +52,11 @@
     mkHomeManager = { hmMgrDir, hostname }: {
       imports = [ home-manager.nixosModules.home-manager ];
       home-manager = {
-        users.oisin.imports = [ (inputs.import-tree hmMgrDir) ];
+        users.oisin.imports = [
+          ((inputs.import-tree.filter (path:
+            !(nixpkgs.lib.hasPrefix "/nixvim/" path) || path == "/nixvim/nixvim.nix"
+          )) hmMgrDir)
+        ];
         useGlobalPkgs = true;
         useUserPackages = true;
         extraSpecialArgs = { inherit inputs user homeDir secretsDir hostname; };

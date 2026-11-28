@@ -1,7 +1,5 @@
-{ pkgs, ... }:
-
 {
-  programs.nixvim.plugins.conform-nvim = {
+  plugins.conform-nvim = {
     enable = true;
     settings = {
       formatters_by_ft = {
@@ -30,7 +28,7 @@
     };
   };
 
-  programs.nixvim.plugins.lint = {
+  plugins.lint = {
     enable = true;
     lintersByFt = {
       c = [ "cppcheck" ];
@@ -46,7 +44,7 @@
     };
   };
 
-  programs.nixvim.keymaps = [
+  keymaps = [
     {
       mode = [ "n" "v" ];
       key = "<leader>gf";
@@ -65,22 +63,4 @@
     }
   ];
 
-  # Mason replacement: install every formatter / linter / debug binary
-  # declaratively. These end up on PATH for the home-manager user.
-  home.packages = with pkgs; [
-    # formatters
-    stylua
-    # prettierd lives at the top level in nixpkgs
-    prettierd
-    ruff           # provides both ruff (lint) and ruff_format (via conform)
-    shfmt
-    rustfmt
-    nixpkgs-fmt
-
-    # linters
-    cppcheck
-    eslint_d
-    shellcheck
-    markdownlint-cli
-  ];
 }

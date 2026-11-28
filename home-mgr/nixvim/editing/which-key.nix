@@ -1,5 +1,5 @@
 {
-  programs.nixvim.plugins.which-key = {
+  plugins.which-key = {
     enable = true;
     settings = {
       preset = "modern";
@@ -26,7 +26,7 @@
     };
   };
 
-  programs.nixvim.keymaps = [
+  keymaps = [
     {
       mode = "n";
       key = "<leader>?";

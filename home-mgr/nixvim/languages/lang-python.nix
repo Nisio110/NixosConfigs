@@ -6,18 +6,18 @@ let
   debugpyPython = pkgs.python3.withPackages (ps: [ ps.debugpy ]);
 in
 {
-  programs.nixvim.plugins.dap-python = {
+  plugins.dap-python = {
     enable = true;
     # Replaces:  vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/bin/python"
     adapterPythonPath = "${debugpyPython}/bin/python";
   };
 
-  programs.nixvim.plugins.venv-selector = {
+  plugins.venv-selector = {
     enable = true;
     settings = { };  # original config used empty opts; keep parity
   };
 
-  programs.nixvim.keymaps = [
+  keymaps = [
     {
       mode = "n";
       key = "<leader>cv";

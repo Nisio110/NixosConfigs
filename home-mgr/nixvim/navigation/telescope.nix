@@ -1,5 +1,5 @@
 {
-  programs.nixvim.plugins.telescope = {
+  plugins.telescope = {
     enable = true;
 
     extensions.ui-select = {
@@ -11,7 +11,7 @@
     };
   };
 
-  programs.nixvim.keymaps = [
+  keymaps = [
     {
       mode = "n";
       key = "<C-p>";

@@ -4,7 +4,7 @@ let
   customPlugins = import ../_pkgs.nix { inherit pkgs; };
 in
 {
-  programs.nixvim.plugins = {
+  plugins = {
     web-devicons.enable = true;
 
     bufferline = {
@@ -63,7 +63,7 @@ in
   };
 
   # extraPlugins for plugins without a first-class nixvim option.
-  programs.nixvim.extraPlugins = [
+  extraPlugins = [
     customPlugins.nvim-hlchunk
     customPlugins.nvim-foldsign
     customPlugins.smooth-resize-nvim
@@ -71,7 +71,7 @@ in
     customPlugins.volt  # required by wrapped-nvim
   ];
 
-  programs.nixvim.extraConfigLua = ''
+  extraConfigLua = ''
     -- nvim-foldsign needs setup(); hlchunk auto-enables; smooth-resize takes
     -- opts via setup().
     require("nvim-foldsign").setup({})
@@ -86,7 +86,7 @@ in
     end
   '';
 
-  programs.nixvim.keymaps = [
+  keymaps = [
     # bufferline
     { mode = "n"; key = "<S-h>";     action = "<cmd>BufferLineCyclePrev<cr>"; options.desc = "Prev buffer"; }
     { mode = "n"; key = "<S-l>";     action = "<cmd>BufferLineCycleNext<cr>"; options.desc = "Next buffer"; }

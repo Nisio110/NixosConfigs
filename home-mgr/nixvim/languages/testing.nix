@@ -1,5 +1,5 @@
 {
-  programs.nixvim.plugins.neotest = {
+  plugins.neotest = {
     enable = true;
     adapters = {
       python = {
@@ -11,12 +11,12 @@
     };
   };
 
-  programs.nixvim.plugins.overseer = {
+  plugins.overseer = {
     enable = true;
     settings = { };
   };
 
-  programs.nixvim.keymaps = [
+  keymaps = [
     { mode = "n"; key = "<leader>rn"; action.__raw = ''function() require("neotest").run.run() end''; options.desc = "Run nearest test"; }
     { mode = "n"; key = "<leader>rf"; action.__raw = ''function() require("neotest").run.run(vim.fn.expand("%")) end''; options.desc = "Run file tests"; }
     { mode = "n"; key = "<leader>rl"; action.__raw = ''function() require("neotest").run.run_last() end''; options.desc = "Run last test"; }

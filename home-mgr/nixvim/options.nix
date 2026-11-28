@@ -1,5 +1,4 @@
 {
-  programs.nixvim = {
     # ---- core editor options ----
     opts = {
       # Indentation: 4-space soft tabs everywhere
@@ -60,5 +59,4 @@
         };
       }
     ];
-  };
 }

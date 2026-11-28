@@ -4,7 +4,6 @@ let
   customPlugins = import ../_pkgs.nix { inherit pkgs; };
 in
 {
-  programs.nixvim = {
     extraPlugins = [ customPlugins.evergarden ];
 
     # Loaded early via extraConfigLuaPre so highlights are in place before
@@ -34,5 +33,4 @@ in
       })
       vim.cmd.colorscheme("evergarden")
     '';
-  };
 }

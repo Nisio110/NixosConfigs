@@ -1,7 +1,6 @@
 { pkgs, ... }:
 
 {
-  programs.nixvim = {
     plugins.lspconfig.enable = true;
 
     lsp = {
@@ -26,6 +25,8 @@
         cssls.enable = true;
         jsonls.enable = true;
         yamlls.enable = true;
+        rust_glancer.enable = true;
+        rust_analyzer.enable = true;
 
         marksman.enable = true;
       };
@@ -38,11 +39,5 @@
         { key = "<leader>ca"; lspBufAction = "code_action"; }
       ];
     };
-  };
 
-  home.packages = with pkgs; [
-    clang-tools
-    gcc
-    cmake
-  ];
 }

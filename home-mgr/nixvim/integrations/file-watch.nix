@@ -4,9 +4,9 @@ let
   customPlugins = import ../_pkgs.nix { inherit pkgs; };
 in
 {
-  programs.nixvim.extraPlugins = [ customPlugins.nvim-file-watch ];
+  extraPlugins = [ customPlugins.nvim-file-watch ];
 
-  programs.nixvim.extraConfigLua = ''
+  extraConfigLua = ''
     require("file-watch").setup({ notify = false })
   '';
 

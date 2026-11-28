@@ -4,16 +4,16 @@ let
   customPlugins = import ../_pkgs.nix { inherit pkgs; };
 in
 {
-  programs.nixvim.extraPlugins = [
+  extraPlugins = [
     customPlugins.remote-ssh-nvim
     customPlugins.telescope-remote-buffer
   ];
 
-  programs.nixvim.extraConfigLua = ''
+  extraConfigLua = ''
     require("remote-ssh").setup({})
   '';
 
-  programs.nixvim.keymaps = [
+  keymaps = [
     {
       mode = "n";
       key = "<leader>uR";

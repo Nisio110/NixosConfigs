@@ -4,11 +4,11 @@
   # codecompanion is in nixpkgs.vimPlugins. We could use plugins.codecompanion
   # but the custom adapter extension is a function — easier to write the whole
   # setup() call in raw lua.
-  programs.nixvim.extraPlugins = with pkgs.vimPlugins; [
+  extraPlugins = with pkgs.vimPlugins; [
     codecompanion-nvim
   ];
 
-  programs.nixvim.extraConfigLua = ''
+  extraConfigLua = ''
     require("codecompanion").setup({
       strategies = {
         chat   = { adapter = "anthropic" },
@@ -27,7 +27,7 @@
     })
   '';
 
-  programs.nixvim.keymaps = [
+  keymaps = [
     { mode = [ "n" "v" ]; key = "<leader>aa"; action = "<cmd>CodeCompanionActions<cr>";     options.desc = "AI actions"; }
     { mode = [ "n" "v" ]; key = "<leader>ac"; action = "<cmd>CodeCompanionChat Toggle<cr>"; options.desc = "AI chat toggle"; }
     { mode = "v";          key = "<leader>aA"; action = "<cmd>CodeCompanionChat Add<cr>";   options.desc = "Add selection to chat"; }

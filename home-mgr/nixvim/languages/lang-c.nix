@@ -1,5 +1,5 @@
 {
-  programs.nixvim.plugins.clangd-extensions = {
+  plugins.clangd-extensions = {
     enable = true;
 
     settings = {

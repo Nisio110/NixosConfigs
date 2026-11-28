@@ -1,10 +1,10 @@
 {
-  programs.nixvim.plugins.neogit = {
+  plugins.neogit = {
     enable = true;
     settings = { };
   };
 
-  programs.nixvim.plugins.gitsigns = {
+  plugins.gitsigns = {
     enable = true;
 
     settings = {
@@ -51,7 +51,7 @@
     };
   };
 
-  programs.nixvim.keymaps = [
+  keymaps = [
     { mode = "n"; key = "<leader>gg"; action = "<cmd>Neogit<cr>"; options.desc = "Neogit"; }
   ];
 }

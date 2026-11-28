@@ -1,5 +1,9 @@
 # Neovim Config
 
+`nixvim.nix` imports the editor modules into `programs.nixvim`. The editor
+modules define Nixvim options directly; `_pkgs.nix` supplies custom plugins.
+Tools needed on the user's PATH are installed through `home.packages`.
+
 Plugin manager: [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ---

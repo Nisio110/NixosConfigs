@@ -1,7 +1,5 @@
-{ pkgs, ... }:
-
 {
-  programs.nixvim.plugins.typescript-tools = {
+  plugins.typescript-tools = {
     enable = true;
 
     settings = {
@@ -20,9 +18,4 @@
     };
   };
 
-  # typescript-tools.nvim wraps tsserver, which ships with typescript itself.
-  home.packages = with pkgs; [
-    nodejs
-    typescript
-  ];
 }

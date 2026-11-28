@@ -4,7 +4,7 @@ let
   customPlugins = import ../_pkgs.nix { inherit pkgs; };
 in
 {
-  programs.nixvim.plugins = {
+  plugins = {
     nvim-autopairs = {
       enable = true;
       settings = {
@@ -31,7 +31,7 @@ in
   };
 
   # extraPlugins for everything without a first-class nixvim option.
-  programs.nixvim.extraPlugins = [
+  extraPlugins = [
     customPlugins.lastplace-nvim
     customPlugins.numb-nvim
     customPlugins.yankbank-nvim
@@ -42,7 +42,7 @@ in
 
   # Setup calls for the extraPlugins above. lastplace, numb, hypersonic each
   # need an explicit setup() call.
-  programs.nixvim.extraConfigLua = ''
+  extraConfigLua = ''
     require("lastplace").setup({})
     require("numb").setup({})
     require("hypersonic").setup({})
@@ -53,7 +53,7 @@ in
     })
   '';
 
-  programs.nixvim.keymaps = [
+  keymaps = [
     # yankbank
     {mode = "n"; key = "<leader>uy"; action = "<cmd>YankBank<cr>"; options.desc = "Yank history";}
 
