@@ -3,21 +3,16 @@
   networking = {
     hostName = hostname;
 
-    nameservers = [ "192.168.0.1" "127.0.0.1" "1.1.1.1" "8.8.8.8" ];
-
     networkmanager.enable = true;
-    wireless.enable = true;
+    wireless.enable = false;
     firewall.enable = false;
 
     resolvconf.extraOptions = [
       "nameserver 8.8.8.8"
+      "nameserver 127.0.0.1"
+      "nameserver 192.168.0.1"
+      "nameserver 1.1.1.1"
     ];
-
-    
-    defaultGateway = {
-      address = "192.168.0.1";
-      interface = "eno1";
-    };
 
     interfaces."eno1" = {
       useDHCP = false;
