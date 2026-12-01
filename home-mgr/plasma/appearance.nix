@@ -28,6 +28,8 @@
       inherit wallpaper;
     };
 
+    startup.desktopScript.wallpaper_picture.runAlways = hostname == "hdesktop";
+
     kscreenlocker = {
       appearance.wallpaper = wallpaper;
       autoLock = true;
