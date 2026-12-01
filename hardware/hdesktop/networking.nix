@@ -13,26 +13,16 @@
       "nameserver 1.1.1.1"
     ];
 
-    interfaces."eno1" = {
-      useDHCP = false;
-      
-      macAddress = "B4:2E:99:F2:5F:29";
-      
-      ipv4.addresses = [
-      { address = "192.168.0.19"; prefixLength = 24; }
-      ];
-      
-      wakeOnLan.enable = true;
-      wakeOnLan.policy = ["magic"];
+    interfaces."eno1".wakeOnLan = {
+      enable = true;
+      policy = ["magic"];
+    };
+  };
+    services = {
+      netbird.enable = true;
+      tailscale.enable = false;
+      openssh.enable = true;
     };
 
-  };
-
-  services = {
-    netbird.enable = true;
-    tailscale.enable = false;
-    openssh.enable = true;
-  };
-
-  services.tailscale.extraSetFlags = [ "--operator=${user}" ];
+    services.tailscale.extraSetFlags = [ "--operator=${user}" ];
 }
