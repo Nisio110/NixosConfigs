@@ -7,24 +7,48 @@
 let 
   dataDir = "/var/lib/sunshine";
   configDir = "${homeDir}/.config/sunshine";
+  monitorName = "Sunshine";
+  outputName = "Virtual-${monitorName}";
+  virtualMonitor = "sunshine-virtual-monitor.service";
 in {
   systemd.tmpfiles.rules = [
     "d ${dataDir} 0755 ${user} users -"
     "d ${configDir} 0755 ${user} users -"
 
   ];
-  environment.systemPackages = with pkgs; [ 
-    linuxPackages.evdi # virt display kmod
-    kdePackages.krfb # kde headless display cli
-    kdePackages.kscreen
-    coreutils # provides /bin/sleep
-  ];
+  environment.systemPackages = [ pkgs.kdePackages.krfb ];
+
+  systemd.user.services.sunshine-virtual-monitor = {
+    description = "KWin virtual monitor for Sunshine";
+    requisite = [ "plasma-kwin_wayland.service" ];
+    wants = [ "pipewire.socket" ];
+    after = [ "plasma-kwin_wayland.service" "pipewire.socket" ];
+    before = [ "plasma-plasmashell.service" ];
+    partOf = [ "sunshine.service" ];
+    unitConfig.StopWhenUnneeded = true;
+    serviceConfig = {
+      Type = "exec";
+      ExecStart = "${pkgs.kdePackages.krfb}/bin/krfb-virtualmonitor --name ${monitorName}";
+      ExecStartPost = pkgs.writeShellScript "wait-for-sunshine-output" ''
+        until ${pkgs.kdePackages.libkscreen}/bin/kscreen-doctor -j \
+          | ${pkgs.jq}/bin/jq -e --arg output ${outputName} \
+              'any(.outputs[]; .name == $output and .connected and (.enabled != false))' >/dev/null; do
+          ${pkgs.coreutils}/bin/sleep 0.2
+        done
+      '';
+      TimeoutStartSec = "20s";
+    };
+  };
+
+  systemd.user.services.sunshine = {
+    requires = [ virtualMonitor ];
+    after = [ virtualMonitor ];
+  };
 
   services.sunshine = {
     enable = true;
     package = pkgs.sunshine;
     autoStart = true;
-    capSysAdmin = true;
     settings = {
       # == general ==
       locale = "en_GB";
@@ -32,16 +56,8 @@ in {
       min_log_level = "info";
       system_tray = "disabled";
 
-
-      global_prep_cmd = builtins.toJSON [
-        {
-          do = "";
-          undo = "";
-        }
-      ];
-
       # == audio/video ==
-      output_name = "DP-2";
+      output_name = outputName;
       audio_sink = "alsa_output.pci-0000_08_00.4.analog-stereo";
       max_bitrate = "0";
       minimum_fps_target = "60";
@@ -69,7 +85,7 @@ in {
       encoder = "nvenc";
       hevc_mode = "0";
       av1_mode = "1";
-      capture = "kms";
+      capture = "kwin";
     };
     
   };
