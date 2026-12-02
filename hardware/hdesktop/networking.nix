@@ -41,4 +41,8 @@
   };
 
   services.tailscale.extraSetFlags = [ "--operator=${user}" ];
+
+  # pain
+  boot.kernel.sysctl."net.ipv4.conf.eno1.ignore_routes_with_linkdown" = 1;
+
 }
