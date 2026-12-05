@@ -6,15 +6,16 @@
 
       default_component_configs = {
         git_status.symbols = {
-          added     = "";
-          modified  = "";
-          deleted   = "";
-          renamed   = "";
-          untracked = "";
-          ignored   = "◌";
-          unstaged  = "";
-          staged    = "";
-          conflict  = "";
+          #ignored   = "◌";
+          added     = "✚";
+          deleted   = "✖";
+          modified  = "";
+          renamed   = "󰁕";
+          untracked = "";
+          ignored   = "";
+          unstaged  = "󰄱";
+          staged    = "";
+          conflict  = "";
         };
       };
 
