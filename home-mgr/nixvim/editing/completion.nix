@@ -13,6 +13,7 @@
           auto_show_delay_ms = 200;
         };
         keyword.range = "full";
+        menu.auto_show = false;
         ghost_text.enabled = true;
         accept.auto_brackets.enabled = true;
       };
