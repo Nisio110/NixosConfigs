@@ -1,0 +1,5 @@
+{
+  colorschemes.everforest = {
+    enable = true;
+  };
+}
