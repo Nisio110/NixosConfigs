@@ -56,5 +56,30 @@
       key = "<C-n>";
       action = ":Neotree filesystem toggle reveal left<CR>";
     }
+    {
+      mode = "n";
+      key = "/";
+      action = ":Neotree toggle current reveal_force_cwd<cr>";
+    }
+    {
+      mode = "n";
+      key = "|";
+      action = ":Neotree reveal<cr>";
+    }
+    {
+      mode = "n";
+      key = "gd";
+      action = ":Neotree float reveal_file=<cfile> reveal_force_cwd<cr>";
+    }
+    {
+      mode = "n";
+      key = "<leader>b";
+      action = ":Neotree toggle show buffers right<cr>";
+    }
+    {
+      mode = "n";
+      key = "<leader>s";
+      action = ":Neotree float git_status<cr>";
+    }
   ];
 }
