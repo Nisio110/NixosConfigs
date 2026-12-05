@@ -14,15 +14,12 @@
       };
       mount = {
         package = ./plugins/mount.yazi;
-        setup = true;
       };
       rclone = {
         package = ./plugins/rclone.yazi;
-        setup = true;
       };
       zoom = {
         package = ./plugins/zoom.yazi;
-        setup = true;
       };
     };
 
