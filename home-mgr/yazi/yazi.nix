@@ -12,17 +12,15 @@
         package = ./plugins/full-border.yazi;
         setup = true;
       };
-      mount = {
-        package = ./plugins/mount.yazi;
-      };
-      rclone = {
-        package = ./plugins/rclone.yazi;
-      };
-      zoom = {
-        package = ./plugins/zoom.yazi;
-        setup = true;
-      };
+      mount = ./plugins/mount.yazi;
+      rclone = ./plugins/rclone.yazi;
+      zoom = ./plugins/zoom.yazi;
     };
+
+    keymap.mgr.prepend_keymap = [
+      { on = "+"; run = "plugin zoom 1"; desc = "Zoom in hovered file"; }
+      { on = "-"; run = "plugin zoom -1"; desc = "Zoom out hovered file"; }
+    ];
 
     theme.flavor = {
       light = "catppuccin-mocha";
