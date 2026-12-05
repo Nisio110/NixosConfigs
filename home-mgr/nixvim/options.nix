@@ -29,8 +29,6 @@
       loaded_ruby_provider = 0;
     };
 
-    # `eob = " "` hides the `~` end-of-buffer markers. nixvim doesn't expose
-    # fillchars as a structured option, so set it via raw lua post-init.
     extraConfigLua = ''
       vim.opt.fillchars:append({ eob = " " })
     '';
