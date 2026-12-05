@@ -9,22 +9,13 @@
       wrap = false;
       number = true;
 
-      # Hide the command line until you actually need it
       cmdheight = 0;
-
-      # Force 24-bit colour so evergarden's hex palette renders correctly
-      # even when COLORTERM isn't propagated (e.g. inside tmux without
-      # terminal-features RGB).
       termguicolors = true;
     };
 
     globals = {
       mapleader = " ";
 
-      # Disable language-host providers we don't use; silences :checkhealth
-      # warnings about missing pynvim / npm neovim / Neovim::Ext / neovim-ruby.
-      #loaded_node_provider = 0;
-      #loaded_python3_provider = 0;
       loaded_perl_provider = 0;
       loaded_ruby_provider = 0;
     };

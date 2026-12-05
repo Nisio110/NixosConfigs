@@ -6,7 +6,7 @@ in
 {
   plugins = {
     nvim-autopairs = {
-      enable = true;
+      enable = false;
       settings = {
         check_ts = true;
         fast_wrap = { };

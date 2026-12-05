@@ -12,9 +12,6 @@ in
 
     harpoon = {
       enable = true;
-      # nixvim's harpoon module is Harpoon2-compatible. The original lua
-      # config doesn't use harpoon's telescope picker — keymaps go through
-      # harpoon's own UI — so no extension is wired here.
     };
 
     aerial = {
