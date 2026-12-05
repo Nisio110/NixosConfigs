@@ -1,6 +1,6 @@
 {
   plugins.lualine = {
     enable = true;
-    settings.options.theme = "dracula";
+    settings.options.theme = "codedark";
   };
 }
