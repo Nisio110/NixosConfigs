@@ -31,7 +31,7 @@
           hide_dotfiles = false;
           hide_gitignored = false;
         };
-        async_directory_scan = "always";
+        async_directory_scan = "never";
       };
 
       source_selector.statusline = true;
