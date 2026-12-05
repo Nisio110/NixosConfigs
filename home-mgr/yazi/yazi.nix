@@ -4,7 +4,12 @@
     shellWrapperName = "y";
 
     flavors = {
-      catppuccin-mocha = ./flavors/catppuccin-latte.yazi;
+      catppuccin-latte = ./flavors/catppuccin-latte.yazi;
+    };
+
+    theme.flavor = {
+      light = "catppuccin-latte";
+      dark = "catppuccin-latte";
     };
 
     plugins = {
