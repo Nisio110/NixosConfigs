@@ -20,6 +20,7 @@
       };
       zoom = {
         package = ./plugins/zoom.yazi;
+        setup = true;
       };
     };
 
