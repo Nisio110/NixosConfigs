@@ -25,10 +25,13 @@
         };
       };
 
-      filesystem.filtered_items = {
-        visible = true;
-        hide_dotfiles = false;
-        hide_gitignored = false;
+      filesystem = {
+        filtered_items = {
+          visible = true;
+          hide_dotfiles = false;
+          hide_gitignored = false;
+        };
+        async_directory_scan = "always";
       };
 
       source_selector.statusline = true;
