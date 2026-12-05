@@ -1,0 +1,3 @@
+[submodule "home-mgr/yazi/flavors"]
+	path = home-mgr/yazi/flavors
+	url = https://github.com/yazi-rs/flavors

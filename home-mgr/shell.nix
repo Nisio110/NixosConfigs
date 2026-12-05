@@ -54,11 +54,6 @@
     enableZshIntegration = true;
   };
 
-  programs.yazi = {
-    enable = true;
-    shellWrapperName = "y";
-  }; 
-
   programs.starship = {
     enable = true;
     enableZshIntegration = true;

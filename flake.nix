@@ -2,6 +2,8 @@
   description = "Declarative NixOS config for my devices";
 
   inputs = {
+    self.submodules = true;
+
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager    = {url = "github:nix-community/home-manager";     inputs.nixpkgs.follows = "nixpkgs";};
