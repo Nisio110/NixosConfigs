@@ -16,6 +16,12 @@
           unstaged  = "󰄱";
           staged    = "";
           conflict  = "";
+        }; 
+        indent = {
+          with_expanders = true;
+          expander_collapsed = "";
+          expander_expanded = "";
+          expander_highlight = "NeoTreeExpander";
         };
       };
 
