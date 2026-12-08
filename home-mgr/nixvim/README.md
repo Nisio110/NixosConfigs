@@ -115,7 +115,7 @@ Both plugins are installed. Only `tmux.nvim` requires `$TMUX` to be set for setu
 ### UI
 | Plugin | Description |
 |--------|-------------|
-| [goolord/alpha-nvim](https://github.com/goolord/alpha-nvim) | Start screen / dashboard |
+| [goolord/alpha-nvim](https://github.com/goolord/alpha-nvim) | Startify dashboard with a custom banner and recent files |
 | [akinsho/bufferline.nvim](https://github.com/akinsho/bufferline.nvim) | Buffer tabs (`<S-h>`/`<S-l>` to cycle) |
 | [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) | Shared statusline (`laststatus = 3`) with the Everforest theme |
 | [nvim-tree/nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) | File icons for the dashboard, tree, and buffer tabs |

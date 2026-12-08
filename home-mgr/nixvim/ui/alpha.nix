@@ -1,30 +1,32 @@
+{ lib, ... }:
+let
+  banner = [
+    ""
+    "       ████ ██████           █████      ██"
+    "      ███████████             █████"
+    "      █████████ ███████████████████ ███   ███████████"
+    "     █████████  ███    █████████████ █████ ██████████████"
+    "    █████████ ██████████ █████████ █████ █████ ████ █████"
+    "  ███████████ ███    ███ █████████ █████ █████ ████ █████"
+    " ██████  █████████████████████ ████ █████ █████ ████ ██████"
+    ""
+  ];
+in
 {
   plugins.alpha = {
     enable = true;
-    theme = "startify";
 
-    # The startify theme already wires up sections; we only override the header
-    # banner. Each entry below is one line of the ASCII art.
-    # iconsEnabled = true;
+    # Update the header in place so Startify keeps its recent files and buttons.
+    settings = lib.nixvim.mkRaw ''
+      (function()
+        local startify = require("alpha.themes.startify")
+        local header = startify.section.header
 
-    settings.layout = [
-      { type = "padding"; val = 4; }
-      {
-        type = "text";
-        val = [
-          ""
-          "       ████ ██████           █████      ██                     "
-          "      ███████████             █████                             "
-          "      █████████ ███████████████████ ███   ███████████   "
-          "     █████████  ███    █████████████ █████ ██████████████   "
-          "    █████████ ██████████ █████████ █████ █████ ████ █████   "
-          "  ███████████ ███    ███ █████████ █████ █████ ████ █████  "
-          " ██████  █████████████████████ ████ █████ █████ ████ ██████ "
-          ""
-        ];
-        opts = { position = "center"; hl = "Type"; };
-      }
-      { type = "padding"; val = 2; }
-    ];
+        header.val = ${lib.nixvim.toLuaObject banner}
+        header.opts.position = "center"
+
+        return startify.config
+      end)()
+    '';
   };
 }
