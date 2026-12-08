@@ -23,7 +23,7 @@
       },
       display = {
         chat = {
-          window = { layout = "vertical", position = "right", width = 0.35 },
+          window = { layout = "vertical", position = "right", width = 0.30 },
         },
       },
     })
