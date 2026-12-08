@@ -52,7 +52,6 @@ in
   };
 
   # tabman.nvim has no nixvim option — extraPlugin.
-  extraPlugins = [ customPlugins.tabman-nvim ];
 
   keymaps = [
     # flash
@@ -84,7 +83,5 @@ in
     { mode = "n"; key = "<leader>ql"; action.__raw = ''function() require("persistence").load({ last = true }) end''; options.desc = "Restore last session"; }
     { mode = "n"; key = "<leader>qd"; action.__raw = ''function() require("persistence").stop() end''; options.desc = "Stop persisting session"; }
 
-    # tabman
-    { mode = "n"; key = "<leader>wt"; action = "<cmd>Tabman<cr>"; options.desc = "Tab manager"; }
   ];
 }
