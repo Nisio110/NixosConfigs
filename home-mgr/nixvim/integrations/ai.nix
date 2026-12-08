@@ -10,19 +10,19 @@
 
   extraConfigLua = ''
     require("codecompanion").setup({
-      strategies = {
-        chat   = { adapter = "anthropic" },
-        inline = { adapter = "anthropic" },
-        cmd    = { adapter = "anthropic" },
+      interactions = {
+        chat   = { adapter = "openai" },
+        inline = { adapter = "openai" },
+        cmd    = { adapter = "openai" },
       },
       adapters = {
-        anthropic = function()
-          return require("codecompanion.adapters").extend("anthropic", {
-            schema = {
-              model = { default = "claude-sonnet-4.6" },
-            },
-          })
-        end,
+        http = {
+          openai = function()
+            return require("codecompanion.adapters").extend("openai", {
+              env = { api_key = "file:~/.local/secrets/openai_api_key" },
+            })
+          end,
+        },
       },
     })
   '';
