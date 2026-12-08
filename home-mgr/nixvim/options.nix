@@ -1,13 +1,13 @@
 {
     # ---- core editor options ----
     opts = {
-      # Indentation: 4-space soft tabs everywhere
       expandtab = true;
       tabstop = 2;
       softtabstop = 2;
       shiftwidth = 2;
       wrap = false;
       number = true;
+      laststatus = 3;
 
       cmdheight = 0;
       termguicolors = true;
