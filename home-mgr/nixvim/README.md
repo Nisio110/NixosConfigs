@@ -4,7 +4,9 @@
 modules define Nixvim options directly; `_pkgs.nix` supplies custom plugins.
 Tools needed on the user's PATH are installed through `home.packages`.
 
-Plugin manager: [lazy.nvim](https://github.com/folke/lazy.nvim)
+Nixvim generates the Neovim configuration and makes plugins available on the
+runtime path. Plugin versions come from the pinned Nix inputs and custom revisions in `_pkgs.nix`. Treesitter
+grammars and editor tools are provisioned through Nix.
 
 ---
 
@@ -13,14 +15,12 @@ Plugin manager: [lazy.nvim](https://github.com/folke/lazy.nvim)
 ### Colorscheme
 | Plugin | Description |
 |--------|-------------|
-| [everviolet/nvim](https://github.com/everviolet/nvim) | Active colorscheme (`evergarden`, `fall` variant) |
+| [sainnhe/everforest](https://github.com/sainnhe/everforest) | Active colorscheme with the `medium` background |
 
 ### LSP & Completion
 | Plugin | Description |
 |--------|-------------|
 | [neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) | LSP client configurations |
-| [williamboman/mason.nvim](https://github.com/williamboman/mason.nvim) | LSP server / tool installer |
-| [williamboman/mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim) | Bridge between mason and lspconfig |
 | [saghen/blink.cmp](https://github.com/saghen/blink.cmp) | Completion engine (Rust-powered fuzzy) |
 | [folke/lazydev.nvim](https://github.com/folke/lazydev.nvim) | Lua LSP completions for Neovim config |
 
@@ -29,7 +29,6 @@ Plugin manager: [lazy.nvim](https://github.com/folke/lazy.nvim)
 |--------|-------------|
 | [stevearc/conform.nvim](https://github.com/stevearc/conform.nvim) | Auto-formatter (format-on-save) |
 | [mfussenegger/nvim-lint](https://github.com/mfussenegger/nvim-lint) | Async linter |
-| [WhoIsSethDaniel/mason-tool-installer.nvim](https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim) | Auto-install formatters/linters via mason |
 
 ### Treesitter
 | Plugin | Description |
@@ -45,7 +44,6 @@ Plugin manager: [lazy.nvim](https://github.com/folke/lazy.nvim)
 | [ThePrimeagen/harpoon](https://github.com/ThePrimeagen/harpoon) | Quick file switching (harpoon2) |
 | [stevearc/aerial.nvim](https://github.com/stevearc/aerial.nvim) | Symbol outline panel |
 | [folke/persistence.nvim](https://github.com/folke/persistence.nvim) | Session save/restore |
-| [wsdjeg/tabman.nvim](https://github.com/wsdjeg/tabman.nvim) | Interactive tab/window manager (`<leader>wt`) |
 
 ### File Management
 | Plugin | Description |
@@ -86,7 +84,8 @@ Plugin manager: [lazy.nvim](https://github.com/folke/lazy.nvim)
 | [akinsho/toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim) | Toggle floating/split terminals (`<C-\>`) |
 
 ### Tmux Integration
-Loaded only when nvim runs inside a tmux session (`$TMUX` set).
+
+Both plugins are installed. Only `tmux.nvim` requires `$TMUX` to be set for setup.
 
 | Plugin | Description |
 |--------|-------------|
@@ -96,7 +95,6 @@ Loaded only when nvim runs inside a tmux session (`$TMUX` set).
 ### Language Support
 | Plugin | Description |
 |--------|-------------|
-| [mrcjkb/rustaceanvim](https://github.com/mrcjkb/rustaceanvim) | Rust (rust-analyzer, inlay hints, clippy) |
 | [pmizio/typescript-tools.nvim](https://github.com/pmizio/typescript-tools.nvim) | TypeScript/JavaScript LSP tools |
 | [p00f/clangd_extensions.nvim](https://github.com/p00f/clangd_extensions.nvim) | C/C++ clangd extensions (AST, inlay hints) |
 | [linux-cultist/venv-selector.nvim](https://github.com/linux-cultist/venv-selector.nvim) | Python venv picker |
@@ -104,25 +102,25 @@ Loaded only when nvim runs inside a tmux session (`$TMUX` set).
 ### Editing
 | Plugin | Description |
 |--------|-------------|
-| [windwp/nvim-autopairs](https://github.com/windwp/nvim-autopairs) | Auto-close brackets/quotes |
 | [kylechui/nvim-surround](https://github.com/kylechui/nvim-surround) | Surround text objects (add/change/delete) |
-| [echasnovski/mini.ai](https://github.com/echasnovski/mini.ai) | Enhanced `a`/`i` text objects |
+| [mini.nvim](https://github.com/nvim-mini/mini.nvim) | Configures `mini.ai` for enhanced `a`/`i` text objects |
 | [numToStr/Comment.nvim](https://github.com/numToStr/Comment.nvim) | Comment toggling (`gcc` line, `gc` operator, `gbc` block) |
 | [nxhung2304/lastplace.nvim](https://github.com/nxhung2304/lastplace.nvim) | Restore cursor to last edit position on file open |
 | [nacro90/numb.nvim](https://github.com/nacro90/numb.nvim) | Peek line preview while typing `:NN` jump |
 | [ptdewey/yankbank-nvim](https://github.com/ptdewey/yankbank-nvim) | Yank history picker (`<leader>uy`) |
 | [SunnyTamang/select-undo.nvim](https://github.com/SunnyTamang/select-undo.nvim) | Undo within a visual selection (`<leader>us` v, `<leader>uS` line) |
 | [tomiis4/Hypersonic.nvim](https://github.com/tomiis4/Hypersonic.nvim) | Regex explainer — `:Hypersonic` or visual `<leader>uh` |
-| [willothy/moveline.nvim](https://github.com/willothy/moveline.nvim) | Move lines/blocks up/down (`<M-j>`/`<M-k>`, requires `cargo`) |
+| [willothy/moveline.nvim](https://github.com/willothy/moveline.nvim) | Move lines/blocks up/down (`<M-j>`/`<M-k>`) |
 
 ### UI
 | Plugin | Description |
 |--------|-------------|
 | [goolord/alpha-nvim](https://github.com/goolord/alpha-nvim) | Start screen / dashboard |
 | [akinsho/bufferline.nvim](https://github.com/akinsho/bufferline.nvim) | Buffer tabs (`<S-h>`/`<S-l>` to cycle) |
-| [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) | Status line |
+| [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) | Shared statusline (`laststatus = 3`) with the Everforest theme |
+| [nvim-tree/nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) | File icons for the dashboard, tree, and buffer tabs |
 | [rcarriga/nvim-notify](https://github.com/rcarriga/nvim-notify) | Notification popups |
-| [stevearc/dressing.nvim](https://github.com/stevearc/dressing.nvim) | Improved `vim.ui.input` / `vim.ui.select` |
+| [stevearc/dressing.nvim](https://github.com/stevearc/dressing.nvim) | Improved `vim.ui.input` and a configurable `vim.ui.select` backend |
 | [folke/which-key.nvim](https://github.com/folke/which-key.nvim) | Key binding hints popup |
 | [folke/todo-comments.nvim](https://github.com/folke/todo-comments.nvim) | Highlight and search `TODO`/`FIXME`/etc. |
 | [MeanderingProgrammer/render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) | Rendered markdown in-editor |
@@ -136,12 +134,13 @@ Loaded only when nvim runs inside a tmux session (`$TMUX` set).
 ### AI
 | Plugin | Description |
 |--------|-------------|
-| [olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim) | Codex for chat and inline edits (ChatGPT sign-in) |
+| [olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim) | Codex for chat and inline edits via `codex-acp` (ChatGPT sign-in) |
 
 ### Miscellaneous
 | Plugin | Description |
 |--------|-------------|
 | [typicode/bg.nvim](https://github.com/typicode/bg.nvim) | Terminal background image passthrough |
+| [awalland/nvim-file-watch](https://github.com/awalland/nvim-file-watch) | File watching with notifications disabled (`:FileWatchToggle`) |
 
 ### Dependencies
 Plugins used only as dependencies of the above:
@@ -149,41 +148,36 @@ Plugins used only as dependencies of the above:
 | Plugin | Required by |
 |--------|-------------|
 | [nvim-lua/plenary.nvim](https://github.com/nvim-lua/plenary.nvim) | telescope, harpoon, neo-tree, todo-comments, yazi, codecompanion |
-| [nvim-tree/nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) | alpha, neo-tree, bufferline, render-markdown |
-| [saghen/blink.lib](https://github.com/saghen/blink.lib) | blink.cmp (Rust binary) |
-| [rafamadriz/friendly-snippets](https://github.com/rafamadriz/friendly-snippets) | blink.cmp |
 | [nvim-neotest/nvim-nio](https://github.com/nvim-neotest/nvim-nio) | neotest, nvim-dap-ui |
 | [MunifTanjim/nui.nvim](https://github.com/MunifTanjim/nui.nvim) | neo-tree |
-| [antoinemadec/FixCursorHold.nvim](https://github.com/antoinemadec/FixCursorHold.nvim) | neotest |
 | [nvzone/volt](https://github.com/nvzone/volt) | wrapped.nvim |
 | [inhesrom/telescope-remote-buffer](https://github.com/inhesrom/telescope-remote-buffer) | remote-ssh |
 
 ---
 
-## Plugin Integration Notes
+## Disabled or removed plugins
 
-### nvim-autopairs + blink.cmp (`<CR>` conflict)
+| Plugin | Status |
+|--------|--------|
+| `nvim-autopairs` | Explicitly disabled in [editing/editing.nix](editing/editing.nix). Blink still inserts brackets when accepting completions. |
+| `rustaceanvim` | Explicitly disabled in [languages/lang-rust.nix](languages/lang-rust.nix). The Nixvim LSP configuration enables `rust_analyzer` directly. |
+| `evergarden` | The old theme module remains in [ui/_colorscheme.nix](ui/_colorscheme.nix). The active theme is Everforest, enabled in [ui/theme.nix](ui/theme.nix). |
+| `tabman.nvim` | Absent from the active configuration. The old `<leader>wt` mapping is absent too. |
+| `lazy.nvim`, `mason.nvim`, `mason-lspconfig.nvim`, `mason-tool-installer.nvim` | Legacy Lua plugin and tool management. Nixvim and Nix provide plugins and tools. |
 
-nvim-autopairs maps `<CR>` in insert mode by default, which intercepts blink.cmp's confirm binding before it fires. To fix this:
+## Plugin startup
 
-- Set `map_cr = false` in autopairs opts to stop it owning `<CR>`
-- Call `blink.cmp.on_confirm_done(autopairs.autopairs_cr())` so autopairs still adds closing pairs after a completion is accepted
-
-This is configured in `lua/plugins/editing.lua`.
+Neotest and its adapters are enabled. A headless launch of the installed
+configuration stopped at Neotest with an `nvim-nio` requirement error, even
+though `nvim-nio` was present in the installed plugin package directory.
 
 ---
 
-## Notes on the nixvim / Nix port
+## Migration reference
 
-This config is being ported to a home-manager setup using [nixvim](https://github.com/nix-community/nixvim). After the port, the day-to-day editor experience is largely identical — same plugins, same keymaps, same colorscheme — but a number of things change in how the config is managed and how new tools enter the editor.
-
-### What stays the same
-
-- Every keymap, including `<leader>` groupings and the which-key descriptions
-- The full plugin set (with a couple of niche exceptions noted in the migration commit)
-- The look: evergarden `fall`, the alpha dashboard, lualine, bufferline
-- LSP, formatter, linter, and DAP behaviour from your point of view
-- The kitty padding tweaks, the codecompanion adapter, the autocmds in `vim-options.lua`
+This section records the transition from the Lua configuration to
+[Nixvim](https://github.com/nix-community/nixvim) under Home Manager.
+The legacy file paths and commands below refer to the Lua configuration.
 
 ### What changes mechanically
 
@@ -235,9 +229,9 @@ The `:Mason`, `:MasonInstall`, and `:MasonToolsUpdate` commands stop existing. T
 
 A few of the plugins in this config don't have first-class nixvim options. They get added via `extraPlugins` and configured in Lua heredocs rather than nix attribute sets — same behaviour, same keymaps, just configured Lua-side. The notable cases:
 
-- **`moveline.nvim`** — needs `cargo build` at install time, so it's wrapped in a `rustPlatform.buildRustPackage` derivation. You won't see the build; nix handles it.
+- **`moveline.nvim`** comes from `pkgs.vimPlugins.moveline-nvim`. Nix builds its Rust component.
 - **`blink.cmp`** — also has a rust component, but nixpkgs already packages it correctly with the prebuilt fuzzy matcher.
-- **Niche plugins** (yankbank, select-undo, Hypersonic, switchboard, wrapped, bg.nvim, hlchunk, foldsign, smooth-resize, lastplace, numb, tabman, file-watch, remote-ssh, evergarden, clangd_extensions, etc.) are added the same way — declared once in a nix list, their `setup()` calls go in a single `extraConfigLua` block.
+- Plugins such as CodeCompanion, remote-ssh, and nvim-file-watch are declared in `extraPlugins` and configured with `extraConfigLua` in their respective modules.
 
 ### Files that disappear
 
