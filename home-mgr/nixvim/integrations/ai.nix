@@ -19,7 +19,7 @@
         http = {
           openai = function()
             return require("codecompanion.adapters").extend("openai", {
-              env = { api_key = "file:~/.local/secrets/openai_api_key" },
+              env = { api_key = "file:/home/oisin/.local/secrets/openai_api_key" },
             })
           end,
         },
