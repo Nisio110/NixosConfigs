@@ -61,16 +61,6 @@
     }
     {
       mode = "n";
-      key = "/";
-      action = ":Neotree toggle current reveal_force_cwd<cr>";
-    }
-    {
-      mode = "n";
-      key = "|";
-      action = ":Neotree reveal<cr>";
-    }
-    {
-      mode = "n";
       key = "gd";
       action = ":Neotree float reveal_file=<cfile> reveal_force_cwd<cr>";
     }
