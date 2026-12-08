@@ -1,9 +1,6 @@
 { pkgs, ... }:
 
 {
-  # codecompanion is in nixpkgs.vimPlugins. We could use plugins.codecompanion
-  # but the custom adapter extension is a function — easier to write the whole
-  # setup() call in raw lua.
   extraPlugins = with pkgs.vimPlugins; [
     codecompanion-nvim
   ];
@@ -22,6 +19,11 @@
               defaults = { auth_method = "chat-gpt" },
             })
           end,
+        },
+      },
+      display = {
+        chat = {
+          window = { layout = "vertical", position = "right", width = 0.35 },
         },
       },
     })
