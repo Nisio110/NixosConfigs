@@ -101,13 +101,6 @@ in
     hash = "sha256-dfYULSnym/mbXIOXUvx1wC+kJD9zpTUDEEjRVwgPz4A=";
   };
 
-  tabman-nvim = fromGH {
-    name = "tabman.nvim";
-    owner = "wsdjeg"; repo = "tabman.nvim";
-    rev = "6469911cf079de28c376ae56ace0a4cedfd8b2fe";
-    hash = "sha256-FMuUQR+Dhd0l7BSYkdYgkD0P2an65LeF/hmGlctxmMY=";
-  };
-
   nvim-foldsign = fromGH {
     name = "nvim-foldsign";
     owner = "yaocccc"; repo = "nvim-foldsign";
