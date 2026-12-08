@@ -14,6 +14,7 @@ in
       enable = true;
     };
 
+    # symbol view sidebar
     aerial = {
       enable = true;
       settings = {
@@ -45,15 +46,33 @@ in
       };
     };
 
+    bufferline = {
+      enable = true;
+      settings.options = {
+        diagnostics = "nvim_lsp";
+        always_show_bufferline = false;
+        offsets = [
+          { filetype = "neo-tree"; text = "Explorer"; separator = true; }
+        ];
+      };
+    };
+
     persistence = {
       enable = true;
       settings = { };
     };
   };
 
-  # tabman.nvim has no nixvim option — extraPlugin.
 
   keymaps = [
+    # bufferline
+    { mode = "n"; key = "<S-h>";      action = "<cmd>BufferLineCyclePrev<cr>"; options.desc = "Prev buffer"; }
+    { mode = "n"; key = "<S-l>";      action = "<cmd>BufferLineCycleNext<cr>"; options.desc = "Next buffer"; }
+    { mode = "n"; key = "<leader>bp"; action = "<cmd>BufferLineTogglePin<cr>"; options.desc = "Pin buffer"; }
+    { mode = "n"; key = "<leader>bd"; action = "<cmd>bdelete<cr>";             options.desc = "Delete buffer"; }
+    { mode = "n"; key = "gb";         action = "<cmd>BufferLinePick<cr>";      options.desc = "Buffer select"; }
+    { mode = "n"; key = "gD";         action = "<cmd>BufferLinePickClose<cr>"; options.desc = "Delete buffer selection"; }
+
     # flash
     { mode = [ "n" "x" "o" ]; key = "s"; action.__raw = ''function() require("flash").jump() end''; options.desc = "Flash"; }
     { mode = [ "n" "x" "o" ]; key = "S"; action.__raw = ''function() require("flash").treesitter() end''; options.desc = "Flash treesitter"; }

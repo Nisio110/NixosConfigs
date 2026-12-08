@@ -7,16 +7,6 @@ in
   plugins = {
     web-devicons.enable = true;
 
-    bufferline = {
-      enable = true;
-      settings.options = {
-        diagnostics = "nvim_lsp";
-        always_show_bufferline = false;
-        offsets = [
-          { filetype = "neo-tree"; text = "Explorer"; separator = true; }
-        ];
-      };
-    };
 
     notify = {
       enable = true;
@@ -87,14 +77,6 @@ in
   '';
 
   keymaps = [
-    # bufferline
-    { mode = "n"; key = "<S-h>";      action = "<cmd>BufferLineCyclePrev<cr>"; options.desc = "Prev buffer"; }
-    { mode = "n"; key = "<S-l>";      action = "<cmd>BufferLineCycleNext<cr>"; options.desc = "Next buffer"; }
-    { mode = "n"; key = "<leader>bp"; action = "<cmd>BufferLineTogglePin<cr>"; options.desc = "Pin buffer"; }
-    { mode = "n"; key = "<leader>bd"; action = "<cmd>bdelete<cr>";             options.desc = "Delete buffer"; }
-    { mode = "n"; key = "gb";         action = "<cmd>BufferLinePick<cr>";      options.desc = "Buffer select"; }
-    { mode = "n"; key = "gD";         action = "<cmd>BufferLinePickClose<cr>"; options.desc = "Delete buffer selection"; }
-
     # todo-comments
     { mode = "n"; key = "]t";          action.__raw = ''function() require("todo-comments").jump_next() end''; options.desc = "Next todo"; }
     { mode = "n"; key = "[t";          action.__raw = ''function() require("todo-comments").jump_prev() end''; options.desc = "Prev todo"; }

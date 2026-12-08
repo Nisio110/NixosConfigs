@@ -28,13 +28,13 @@
       filesystem = {
         filtered_items = {
           visible = true;
-          hide_dotfiles = false;
+          hide_dotfiles = true;
           hide_gitignored = false;
         };
         use_libuv_file_watcher = true;
       };
 
-      source_selector.statusline = true;
+      source_selector.statusline = false;
     };
   };
 
