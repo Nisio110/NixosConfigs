@@ -136,7 +136,7 @@ Loaded only when nvim runs inside a tmux session (`$TMUX` set).
 ### AI
 | Plugin | Description |
 |--------|-------------|
-| [olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim) | AI coding assistant (Claude / Anthropic) |
+| [olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim) | Codex for chat and inline edits (ChatGPT sign-in) |
 
 ### Miscellaneous
 | Plugin | Description |

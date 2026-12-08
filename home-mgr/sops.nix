@@ -11,7 +11,6 @@
     github_token = { };
     brave_api_key = { };
     openrouter_api_key.path = "${secretsDir}/openrouter_api_key";
-    openai_api_key.path = "${secretsDir}/openai_api_key";
   };
 
   # Rendered env files for MCP wrapper scripts / interactive shell — see

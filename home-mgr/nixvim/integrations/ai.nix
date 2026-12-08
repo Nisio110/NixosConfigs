@@ -7,19 +7,19 @@
   extraPlugins = with pkgs.vimPlugins; [
     codecompanion-nvim
   ];
+  extraPackages = [ pkgs.codex-acp ];
 
   extraConfigLua = ''
     require("codecompanion").setup({
       interactions = {
-        chat   = { adapter = "openai" },
-        inline = { adapter = "openai" },
-        cmd    = { adapter = "openai" },
+        chat   = { adapter = "codex" },
+        inline = { adapter = "codex" },
       },
       adapters = {
-        http = {
-          openai = function()
-            return require("codecompanion.adapters").extend("openai", {
-              env = { api_key = "file:/home/oisin/.local/secrets/openai_api_key" },
+        acp = {
+          codex = function()
+            return require("codecompanion.adapters").extend("codex", {
+              defaults = { auth_method = "chat-gpt" },
             })
           end,
         },
@@ -31,6 +31,6 @@
     { mode = [ "n" "v" ]; key = "<leader>aa"; action = "<cmd>CodeCompanionActions<cr>";     options.desc = "AI actions"; }
     { mode = [ "n" "v" ]; key = "<leader>ac"; action = "<cmd>CodeCompanionChat Toggle<cr>"; options.desc = "AI chat toggle"; }
     { mode = "v";          key = "<leader>aA"; action = "<cmd>CodeCompanionChat Add<cr>";   options.desc = "Add selection to chat"; }
-    { mode = [ "n" "v" ]; key = "<leader>ai"; action = ":CodeCompanion ";                    options.desc = "AI inline (cmd)"; }
+    { mode = [ "n" "v" ]; key = "<leader>ai"; action = ":CodeCompanion ";                    options.desc = "AI inline"; }
   ];
 }
