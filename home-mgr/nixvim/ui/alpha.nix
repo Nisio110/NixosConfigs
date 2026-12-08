@@ -36,7 +36,7 @@ in
         local header = startify.section.header
 
         header.val = ${lib.nixvim.toLuaObject banner}
-        header.opts.position = "center"
+        header.opts.position = "left"
 
         return startify.config
       end)()
