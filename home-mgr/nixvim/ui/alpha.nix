@@ -1,17 +1,17 @@
 { lib, ... }:
 let
-  #banner = [
-  #""
-  #"       ████ ██████           █████      ██"
-  #"      ███████████             █████"
-  #"      █████████ ███████████████████ ███   ███████████"
-  #"     █████████  ███    █████████████ █████ ██████████████"
-  #"    █████████ ██████████ █████████ █████ █████ ████ █████"
-  #"  ███████████ ███    ███ █████████ █████ █████ ████ █████"
-  #" ██████  █████████████████████ ████ █████ █████ ████ ██████"
-  #""
-  #];
-  banner = [
+  banner1 = [
+  ""
+  "       ████ ██████           █████      ██"
+  "      ███████████             █████"
+  "      █████████ ███████████████████ ███   ███████████"
+  "     █████████  ███    █████████████ █████ ██████████████"
+  "    █████████ ██████████ █████████ █████ █████ ████ █████"
+  "  ███████████ ███    ███ █████████ █████ █████ ████ █████"
+  " ██████  █████████████████████ ████ █████ █████ ████ ██████"
+  ""
+  ];
+  banner2 = [
 
 	"                                                                       "
 	"  ██████   █████                   █████   █████  ███                  "
@@ -29,13 +29,12 @@ in
   plugins.alpha = {
     enable = true;
 
-    # Update the header in place so Startify keeps its recent files and buttons.
     settings = lib.nixvim.mkRaw ''
       (function()
         local startify = require("alpha.themes.startify")
         local header = startify.section.header
 
-        header.val = ${lib.nixvim.toLuaObject banner}
+        header.val = ${lib.nixvim.toLuaObject banner2}
         header.opts.position = "left"
 
         return startify.config
