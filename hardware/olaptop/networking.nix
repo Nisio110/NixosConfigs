@@ -14,10 +14,6 @@
   networking.firewall.extraInputRules = ''
     ip saddr 10.74.239.0/24 accept
   #'';
-  networking.hosts = {
-      "104.18.32.47" = [ "chatgpt.com." ];
-      "172.64.155.209" = [ "chatgpt.com." ];
-  };
   services.firewalld.enable = true;
   environment.systemPackages = [pkgs.firewalld-gui];
   # =======
