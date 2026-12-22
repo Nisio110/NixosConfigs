@@ -22,6 +22,7 @@
         { __unkeyed-1 = "<leader>u";  group = "utility"; }
         { __unkeyed-1 = "<leader>z";  group = "zen"; }
         { __unkeyed-1 = "<leader>w";  group = "window / tabs"; }
+        { __unkeyed-1 = "<leader>W";  group = "web tools"; mode = [ "n" "x" ]; }
       ];
     };
   };

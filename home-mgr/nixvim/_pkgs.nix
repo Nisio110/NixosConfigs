@@ -45,6 +45,20 @@ in
     hash = "sha256-N+DPGnatXwnf3bUIg+JaeEPHGSWyFJ/IKjO350Nagvs=";
   };
 
+  web-tools-nvim = (fromGH {
+    name = "web-tools.nvim";
+    owner = "ray-x"; repo = "web-tools.nvim";
+    rev = "2f895049d3b6e3a0b2cedfa18c8733b36fb6cbda";
+    hash = "sha256-KJk0OmdkywjUu6mofBq4NYpLofHe7bv/LJXg8MFme/g=";
+  }).overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      # Neovim closes the streams on exit; BrowserStop has already cleared the job ID.
+      substituteInPlace lua/web-tools/browsersync.lua \
+        --replace-fail "      vim.fn.chanclose(job, 'stderr')" "" \
+        --replace-fail "      vim.fn.chanclose(job, 'stdout')" ""
+    '';
+  });
+
   lastplace-nvim = fromGH {
     name = "lastplace.nvim";
     owner = "nxhung2304"; repo = "lastplace.nvim";
