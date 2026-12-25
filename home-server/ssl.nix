@@ -6,24 +6,19 @@
     "d /var/lib/ssl/ca/ 0711 root  root  -"
   ];
 
-  # Root CA cert (public, committed to the repo) — copied from
-  # /var/lib/ssl/ca/ca.crt after tetocorp-ca-init first generated it.
-  # Stable for the CA's 10-year lifetime, so this only needs updating if
-  # the CA itself is ever rotated.
+  # install the cert 
   security.pki.certificateFiles = [ ./tetocorp-ca.crt ];
 
 
   # Runs exactly once, ever: the CA must stay stable so client trust
   # doesn't break every time the leaf cert rotates.
-  systemd.services."create-ca" = {
-    description = "One-time root CA for tetocorp.ie";
+  systemd.services."generate-ca" = {
+    description = "Certificate authority for self signed SSL";
     wantedBy    = [ "multi-user.target" ];
     before      = [ "tetocorp-ssl.service" ];
     path        = [ pkgs.openssl ];
 
-    unitConfig = {
-      ConditionPathExists = "!/var/lib/ssl/ca/ca.key";
-    };
+    unitConfig = {ConditionPathExists = "!/var/lib/ssl/ca/ca.key";};
 
     serviceConfig = {
       Type             = "oneshot";
@@ -43,17 +38,15 @@
       "/C=IE"\
       "/ST=Dublin"\
       "/O=tetocorp"\
-      "/CN=tetocorp Root CA"\
+      "/CN=tetocorp CA"\
         -addext "basicConstraints=critical,CA:TRUE" \
         -addext "keyUsage=critical,keyCertSign,cRLSign"
     '';
   };
 
-  # Rotates the leaf cert every 3 days, signed by our own CA. Runs as
-  # root (needs to read ca.key), then hands the result to nginx via chown.
-  systemd.services."tetocorp-ssl" = {
-    after    = [ "NetworkManager.service" "tetocorp-ca-init.service" ];
-    wants    = [ "tetocorp-ca-init.service" ];
+  systemd.services."ssl-tetocorp" = {
+    after    = [ "NetworkManager.service" "generate-ca.service" ];
+    wants    = [ "generate-ca.service" ];
     partOf   = [ "teto.slice" ];
     wantedBy = [ "teto.slice" ];
     path     = [ pkgs.openssl pkgs.coreutils ];
@@ -64,41 +57,40 @@
     };
 
     script = ''
-      # Private key
+      # Generate RSA key
       openssl genrsa \
         -out /var/lib/ssl/tetocorp.key 4096
 
-      # CSR file
-      # Provides info embedded into the key
+      # Create a Certificate Signing Request (CSR) containing domain info
       openssl req -new \
         -key /var/lib/ssl/tetocorp.key \
         -out /var/lib/ssl/tetocorp.csr \
         \
         -subj \
-      "/C=IE"\
-      "/ST=Dublin"\
-      "/O=tetocorp"\
-      "/CN=tetocorp.ie"\
-        \
-        -addext "subjectAltName="\
-      "DNS:www.tetocorp.ie,"\
-      "DNS:tetocorp.ie,"\
-      "DNS:watch.tetocorp.ie,"\
-      "DNS:browse.tetocorp.ie,"\
-      "DNS:sonarr.tetocorp.ie,"\
-      "DNS:radarr.tetocorp.ie,"\
-      "DNS:prowlarr.tetocorp.ie,"\
-      "DNS:torrent.tetocorp.ie,"\
-      "DNS:vpn.tetocorp.ie,"\
-      "DNS:notes.tetocorp.ie,"\
-      "DNS:todo.tetocorp.ie,"\
-      "DNS:manga.tetocorp.ie,"\
-      "DNS:cloudflare-bypass.tetocorp.ie,"\
-      "DNS:print.tetocorp.ie,"\
-      "DNS:stream.tetocorp.ie,"\
-      "IP:192.168.0.19"
+          "/C=IE           \
+          /ST=Dublin       \
+          /O=tetocorp      \
+          /CN=tetocorp.ie" \
+        -addext \
+          "subjectAltName=           \
+            DNS:www.tetocorp.ie,      \
+            DNS:tetocorp.ie,          \
+            DNS:watch.tetocorp.ie,    \
+            DNS:browse.tetocorp.ie,   \
+            DNS:sonarr.tetocorp.ie,   \
+            DNS:radarr.tetocorp.ie,   \
+            DNS:prowlarr.tetocorp.ie, \
+            DNS:torrent.tetocorp.ie,  \
+            DNS:vpn.tetocorp.ie,      \
+            DNS:notes.tetocorp.ie,    \
+            DNS:todo.tetocorp.ie,     \
+            DNS:manga.tetocorp.ie,    \
+            DNS:cloudflare-bypass.tetocorp.ie,\
+            DNS:print.tetocorp.ie,    \
+            DNS:stream.tetocorp.ie,   \
+            IP:192.168.0.19"
 
-      # SSL Cert — signed by our own CA, not self-signed
+      # Create the SSL certificate
       # -req             : treat input as csr instead of a crt
       # -days 3          : valid for n days
       # -copy_extensions : without this, subjectAltName from the CSR is
@@ -124,7 +116,7 @@
 
   # -days 3 means the leaf cert must be re-signed on that cadence;
   # Type=oneshot has no restart behavior of its own, so a timer drives it.
-  systemd.timers."tetocorp-ssl" = {
+  systemd.timers."ssl-tetocorp" = {
     description = "Rotate tetocorp.ie leaf certificate every 3 days";
     wantedBy    = [ "timers.target" ];
     timerConfig = {
