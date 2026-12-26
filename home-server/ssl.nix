@@ -81,32 +81,32 @@ in {
         -key /var/lib/ssl/ssl.key \
         -out /var/lib/ssl/tetocorp.csr \
         -subj \
-          "\
-          /c=ie\
-          /st=dublin\
-          /o=tetocorp\
-          /cn=tetocorp.ie\
-          "\
+        "\
+        /c=ie\
+        /st=dublin\
+        /o=tetocorp\
+        /cn=tetocorp.ie\
+        "\
         -addext \
-          "\
-          subjectaltname=\
-          dns:www.tetocorp.ie,\
-          dns:tetocorp.ie,\
-          dns:watch.tetocorp.ie,\
-          dns:browse.tetocorp.ie,\
-          dns:sonarr.tetocorp.ie,\
-          dns:radarr.tetocorp.ie,\
-          dns:prowlarr.tetocorp.ie,\
-          dns:torrent.tetocorp.ie,\
-          dns:vpn.tetocorp.ie,\
-          dns:notes.tetocorp.ie,\
-          dns:todo.tetocorp.ie,\
-          dns:manga.tetocorp.ie,\
-          dns:cloudflare-bypass.tetocorp.ie,\
-          dns:print.tetocorp.ie,\
-          dns:stream.tetocorp.ie,\
-          ip:192.168.0.19\
-          "
+        "\
+        subjectaltname=\
+        dns:www.tetocorp.ie,\
+        dns:tetocorp.ie,\
+        dns:watch.tetocorp.ie,\
+        dns:browse.tetocorp.ie,\
+        dns:sonarr.tetocorp.ie,\
+        dns:radarr.tetocorp.ie,\
+        dns:prowlarr.tetocorp.ie,\
+        dns:torrent.tetocorp.ie,\
+        dns:vpn.tetocorp.ie,\
+        dns:notes.tetocorp.ie,\
+        dns:todo.tetocorp.ie,\
+        dns:manga.tetocorp.ie,\
+        dns:cloudflare-bypass.tetocorp.ie,\
+        dns:print.tetocorp.ie,\
+        dns:stream.tetocorp.ie,\
+        ip:192.168.0.19\
+        "
 
       # create the public ssl certificate
       # -req             : treat input as csr instead of a crt
