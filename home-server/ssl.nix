@@ -128,7 +128,7 @@ in {
   systemd.timers."ssl-tetocorp" = {
     description = "rotate tetocorp.ie certificate every 3 days";
     wantedby    = [ "timers.target" ];
-    timerconfig = {
+    timerConfig = {
       onbootsec       = "1min";
       onunitactivesec = "3d";
       persistent      = true;
