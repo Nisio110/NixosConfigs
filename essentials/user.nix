@@ -12,6 +12,7 @@
       "docker"
       "dialout"
       "wireshark"
+      "nginx"
     ];
     shell = pkgs.zsh;
   };

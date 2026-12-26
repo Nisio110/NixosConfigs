@@ -123,7 +123,9 @@ in {
         -copy_extensions copy \
         -out /var/lib/ssl/teto.crt
 
-      chown oisin:users /var/lib/ssl/teto.crt
+      chown nginx:nginx \
+        /var/lib/ssl/teto.crt \
+        /var/lib/ssl/ssl.key \
       systemctl restart nginx
     '';
   };
