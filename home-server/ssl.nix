@@ -73,53 +73,53 @@ in {
     };
 
     script = ''
-      # create the rsa private key
+      # Create the RSA private key
       openssl genrsa -out /var/lib/ssl/ssl.key 4096
 
-      # create a certificate signing request (csr) containing domain info
+      # Create a certificate signing request (CSR) containing domain info
       openssl req -new \
         -key /var/lib/ssl/ssl.key \
         -out /var/lib/ssl/tetocorp.csr \
         -subj \
       "\
-      /c=ie\
-      /st=dublin\
-      /o=tetocorp\
-      /cn=tetocorp.ie\
+      /C=IE\
+      /ST=Dublin\
+      /O=tetocorp\
+      /CN=tetocorp.ie\
       "\
         -addext \
       "\
-      subjectaltname=\
-      dns:www.tetocorp.ie,\
-      dns:tetocorp.ie,\
-      dns:watch.tetocorp.ie,\
-      dns:browse.tetocorp.ie,\
-      dns:sonarr.tetocorp.ie,\
-      dns:radarr.tetocorp.ie,\
-      dns:prowlarr.tetocorp.ie,\
-      dns:torrent.tetocorp.ie,\
-      dns:vpn.tetocorp.ie,\
-      dns:notes.tetocorp.ie,\
-      dns:todo.tetocorp.ie,\
-      dns:manga.tetocorp.ie,\
-      dns:cloudflare-bypass.tetocorp.ie,\
-      dns:print.tetocorp.ie,\
-      dns:stream.tetocorp.ie,\
-      ip:192.168.0.19\
+      subjectAltName=\
+      DNS:www.tetocorp.ie,\
+      DNS:tetocorp.ie,\
+      DNS:watch.tetocorp.ie,\
+      DNS:browse.tetocorp.ie,\
+      DNS:sonarr.tetocorp.ie,\
+      DNS:radarr.tetocorp.ie,\
+      DNS:prowlarr.tetocorp.ie,\
+      DNS:torrent.tetocorp.ie,\
+      DNS:vpn.tetocorp.ie,\
+      DNS:notes.tetocorp.ie,\
+      DNS:todo.tetocorp.ie,\
+      DNS:manga.tetocorp.ie,\
+      DNS:cloudflare-bypass.tetocorp.ie,\
+      DNS:print.tetocorp.ie,\
+      DNS:stream.tetocorp.ie,\
+      IP:192.168.0.19\
       "
 
-      # create the public ssl certificate
-      # -req             : treat input as csr instead of a crt
+      # Create the public SSL certificate
+      # -req             : treat input as CSR instead of a CRT
       # -days 3          : valid for n days
-      # -copy_extensions : without this, subjectaltname from the csr is
+      # -copy_extensions : without this, subjectAltName from the CSR is
       #                    silently dropped from the issued certificate
       openssl x509 \
         -req \
         -days ${CERT_VALID_DAYS} \
         -in /var/lib/ssl/tetocorp.csr \
-        -ca /var/lib/ssl/ca/ca.crt \
-        -cakey /var/lib/ssl/ca/ca.key \
-        -cacreateserial \
+        -CA /var/lib/ssl/ca/ca.crt \
+        -CAkey /var/lib/ssl/ca/ca.key \
+        -CAcreateserial \
         -copy_extensions copy \
         -out /var/lib/ssl/tetocorp.crt
 
