@@ -127,11 +127,11 @@ in {
   # type=oneshot has no restart behavior of its own, so a timer drives it.
   systemd.timers."ssl-tetocorp" = {
     description = "rotate tetocorp.ie certificate every 3 days";
-    wantedby    = [ "timers.target" ];
+    wantedBy    = [ "timers.target" ];
     timerConfig = {
-      onbootsec       = "1min";
-      onunitactivesec = "3d";
-      persistent      = true;
+      onBootSec       = "1min";
+      onUnitActiveSec = "3d";
+      Persistent      = true;
     };
   };
 }
