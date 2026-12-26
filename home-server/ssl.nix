@@ -79,7 +79,7 @@ in {
       # Create a certificate signing request (CSR) containing domain info
       openssl req -new \
         -key /var/lib/ssl/ssl.key \
-        -out /var/lib/ssl/tetocorp.csr \
+        -out /var/lib/ssl/teto.csr \
         -subj \
       "\
       /C=IE\
@@ -116,14 +116,14 @@ in {
       openssl x509 \
         -req \
         -days ${CERT_VALID_DAYS} \
-        -in /var/lib/ssl/tetocorp.csr \
+        -in /var/lib/ssl/teto.csr \
         -CA /var/lib/ssl/ca/ca.crt \
         -CAkey /var/lib/ssl/ca/ca.key \
         -CAcreateserial \
         -copy_extensions copy \
-        -out /var/lib/ssl/tetocorp.crt
+        -out /var/lib/ssl/teto.crt
 
-      chown oisin:users /var/lib/ssl/tetocorp.crt
+      chown oisin:users /var/lib/ssl/teto.crt
       systemctl restart nginx
     '';
   };

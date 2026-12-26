@@ -1,8 +1,9 @@
 {config,...}:
 let
   cfg = config;
-  sslCertificate = "/var/lib/ssl/tetocorp.crt";
-  sslCertificateKey = "/var/lib/ssl/tetocorp.key";
+  sslDir = "/var/lib/ssl";
+  sslCertificate = "${sslDir}/teto.crt";
+  sslCertificateKey = "${sslDir}/teto.key";
 in
 {
   services.nginx = {
