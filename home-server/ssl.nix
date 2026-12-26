@@ -123,14 +123,13 @@ in {
     '';
   };
 
-  # -days 3 means the leaf cert must be re-signed on that cadence;
-  # type=oneshot has no restart behavior of its own, so a timer drives it.
+  # Renew the cert once it expires
   systemd.timers."ssl-tetocorp" = {
     description = "rotate tetocorp.ie certificate every 3 days";
     wantedBy    = [ "timers.target" ];
     timerConfig = {
       onBootSec       = "1min";
-      onUnitActiveSec = "3d";
+      onUnitActiveSec = "${CERT_VALID_DAYS}d";
       Persistent      = true;
     };
   };
