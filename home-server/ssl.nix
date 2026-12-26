@@ -11,7 +11,7 @@ in {
   ];
 
   # install the cert 
-  security.pki.certificateFiles = [ ./tetocorp-ca.crt ];
+  security.pki.certificateFiles = [ ../ca.crt ];
 
 
   # Avoid regeneration of the CA unless absolutely necessary 
