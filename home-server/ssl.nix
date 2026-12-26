@@ -97,7 +97,7 @@ in {
             dns:notes.tetocorp.ie,\
             dns:todo.tetocorp.ie,\
             dns:manga.tetocorp.ie,\
-            dns:cloudflare-bypass.tetocorp.ie,
+            dns:cloudflare-bypass.tetocorp.ie,\
             dns:print.tetocorp.ie,\
             dns:stream.tetocorp.ie,\
             ip:192.168.0.19\
