@@ -67,10 +67,10 @@
         -out /var/lib/ssl/tetocorp.csr \
         \
         -subj \
-          "/C=IE           \
-          /ST=Dublin       \
-          /O=tetocorp      \
-          /CN=tetocorp.ie" \
+          "/C=IE\
+          /ST=Dublin\
+          /O=tetocorp\
+          /CN=tetocorp.ie"\
         -addext \
           "subjectAltName=           \
             DNS:www.tetocorp.ie,      \
