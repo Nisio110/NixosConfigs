@@ -1,7 +1,7 @@
 {pkgs, user, ...}:
 let
-  CERT_VALID_DAYS = 3;
-  CA_VALID_DAYS = 3650; # 10 years
+  CERT_VALID_DAYS = "3";
+  CA_VALID_DAYS = "3650"; # 10 years
 in {
   environment.systemPackages = [pkgs.openssl];
 
