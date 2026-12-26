@@ -3,7 +3,7 @@ let
   cfg = config;
   sslDir = "/var/lib/ssl";
   sslCertificate = "${sslDir}/teto.crt";
-  sslCertificateKey = "${sslDir}/teto.key";
+  sslCertificateKey = "${sslDir}/ssl.key";
 in
 {
   services.nginx = {
