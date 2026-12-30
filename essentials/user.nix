@@ -3,13 +3,13 @@
   users.users.oisin = {
     isNormalUser = true;
     extraGroups = [
-      "wheel" 
+      "wheel"  # root
+      "libvirtd" 
+      "docker" # root
       "networkmanager"
       "video"
       "input" 
       "audio" 
-      "libvirtd"
-      "docker"
       "dialout"
       "wireshark"
       "nginx"
