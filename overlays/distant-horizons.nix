@@ -5,24 +5,24 @@ let
 
   distant-horizons = pkgs.stdenvNoCC.mkDerivation {
     pname = "distant-horizons";
-    version = "3.3.0-26.2";
+    version = "3.5.0-26.4.1";
 
     src = pkgs.fetchurl {
-      url = "https://cdn.modrinth.com/data/uCdwusMi/versions/3CtFgbnO/DistantHorizons-3.3.0-26.2-fabric-neoforge.jar?mr_download_reason=standalone";
-      sha256 = "sha256-jNbFkmdmliz4F2CbkeAaYWzltjnvlcxYVsHfy92fP50=";
+      url = "https://cdn.modrinth.com/data/uCdwusMi/versions/uKIztHql/DistantHorizons-3.5.0-26.4.1-fabric-neoforge.jar?mr_download_reason=standalone&mr_game_version=26.4.1&mr_loader=fabrichttps://cdn.modrinth.com/data/uCdwusMi/versions/uKIztHql/DistantHorizons-3.5.0-26.4.1-fabric-neoforge.jar?mr_download_reason=standalone&mr_game_version=26.4.1&mr_loader=fabric";
+      sha256 = "sha256-f5iseWMWgiP8WLtMxw6rVPbrZqDjY4BpDXMHP++vNL8=";
     };
 
     dontUnpack = true;
 
     installPhase = ''
       runHook preInstall
-      install -Dm644 $src $out/DistantHorizons-3.3.0-26.3-fabric-neoforge.jar
+      install -Dm644 $src $out/DistantHorizons-3.5.0-26.4.1-fabric-neoforge.jar
       runHook postInstall
     '';
   };
 in
 {
   systemd.tmpfiles.rules = [
-    "L+ ${installDir}/mods/DistantHorizons-3.3.0-26.3-fabric-neoforge.jar - - - - ${distant-horizons}/DistantHorizons-3.3.0-26.3-fabric-neoforge.jar"
+    "L+ ${installDir}/mods/DistantHorizons-3.5.0-26.4.1-fabric-neoforge.jar - - - - ${distant-horizons}/DistantHorizons-3.5.0-26.4.1-fabric-neoforge.jar"
   ];
 }
