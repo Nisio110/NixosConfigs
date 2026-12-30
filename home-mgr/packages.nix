@@ -68,6 +68,7 @@ let
     nix-output-monitor
     scope-tui
     supertuxkart
+    sgdboop
   ];
 
   # Spawned by the niri session — see niri/niri.nix.
